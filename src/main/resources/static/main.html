@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DB Manager</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+    <body>
+
+        <aside class="sidebar">
+            <h3>Таблицы</h3>
+            <select id="schema-select"></select>
+            <ul id="tables-list"></ul>
+            <button id="logout-btn">Выйти</button>
+        </aside>
+
+        <main class="content">
+            <h2 id="current-table-title">Выберите таблицу</h2>
+            <div id="table-container"></div>
+        </main>
+
+        <script src="/js/main.js"></script>
+    </body>
+</html>

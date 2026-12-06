@@ -1,0 +1,144 @@
+* {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    margin: 0;
+    color: #1f2937;
+    background-color: #ffffff;
+}
+
+/* Левая панель со списком таблиц */
+.sidebar {
+    width: 260px;
+    border-right: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+    overflow-y: auto;
+    padding: 20px 16px;
+}
+
+.sidebar h3 {
+    margin: 0 0 16px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #374151;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+#tables-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+#tables-list li {
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #374151;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#tables-list li:hover {
+    background-color: #e5e7eb;
+}
+
+#tables-list li.active {
+    background-color: #e0e7ff;
+    color: #4338ca;
+    font-weight: 600;
+}
+
+/* Правая основная область */
+.content {
+    flex: 1;
+    padding: 20px;
+    overflow: auto;
+}
+
+#current-table-title {
+    margin: 0 0 20px 0;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* Стили для таблицы с данными */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid #e5e7eb;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #f9fafb;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+}
+
+#schema-select {
+    width: 100%;
+    padding: 8px 10px;
+    margin-bottom: 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
+/* Обновите правило для .sidebar */
+.sidebar {
+    width: 260px;
+    border-right: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Чтобы длинный список таблиц прокручивался сам, не уводя кнопку за экран */
+#tables-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* Кнопка выхода в самом низу */
+#logout-btn {
+    margin-top: auto;
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #dc2626;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#logout-btn:hover {
+    background-color: #fee2e2;
+    border-color: #fca5a5;
+}
