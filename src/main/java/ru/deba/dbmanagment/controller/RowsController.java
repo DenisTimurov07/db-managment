@@ -27,12 +27,8 @@ public class RowsController {
             @RequestParam(defaultValue = "public") String schema,
             HttpSession session
             ) {
+
         var entryDto = (EntryDto) session.getAttribute("credentials");
-        try {
-            return ResponseEntity.ok(rowsServiceImpl.getData(entryDto, tableName, schema));
-        } catch (IllegalArgumentException e) {
-            System.err.println(e.getMessage());
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
-        }
+        return ResponseEntity.ok(rowsServiceImpl.getData(entryDto, tableName, schema));
     }
 }

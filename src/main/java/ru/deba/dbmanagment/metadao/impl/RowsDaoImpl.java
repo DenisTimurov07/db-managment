@@ -4,6 +4,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import ru.deba.dbmanagment.data.DbManager;
 import ru.deba.dbmanagment.dto.EntryDto;
+import ru.deba.dbmanagment.exceptions.QueryExecutionException;
+import ru.deba.dbmanagment.exceptions.ResourceNotFoundException;
 import ru.deba.dbmanagment.metadao.RowsDao;
 
 import java.sql.SQLException;
@@ -40,7 +42,7 @@ public class RowsDaoImpl implements RowsDao {
                 }
             }
             if(!isHasTable){
-                throw new IllegalArgumentException("Такой таблицы не существует");
+                throw new ResourceNotFoundException("Такой таблицы не существует");
             }
 
             var stmt = conn.prepareStatement("select * from \"" + schemaName + "\".\"" + tableName + "\" limit 100");
@@ -63,7 +65,7 @@ public class RowsDaoImpl implements RowsDao {
             return rows;
 
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new QueryExecutionException("При выполнении запроса произошла ошибка", e);
         }
 
     }

@@ -2,6 +2,9 @@ package ru.deba.dbmanagment.service.impl;
 
 import org.springframework.stereotype.Service;
 import ru.deba.dbmanagment.dto.EntryDto;
+import ru.deba.dbmanagment.exceptions.DatabaseConnectionException;
+import ru.deba.dbmanagment.exceptions.SessionExpiredException;
+import ru.deba.dbmanagment.metadao.TablesDao;
 import ru.deba.dbmanagment.metadao.impl.TablesDaoImpl;
 import ru.deba.dbmanagment.service.TableService;
 
@@ -9,9 +12,9 @@ import java.util.List;
 
 @Service
 public class TablesServiceImpl implements TableService {
-    private TablesDaoImpl tablesDaoImpl;
+    private TablesDao tablesDaoImpl;
 
-    public TablesServiceImpl(TablesDaoImpl tablesDaoImpl) {
+    public TablesServiceImpl(TablesDao tablesDaoImpl) {
         this.tablesDaoImpl = tablesDaoImpl;
     }
 
@@ -29,16 +32,16 @@ public class TablesServiceImpl implements TableService {
 
     private void dtoCheck(EntryDto entryDto) {
         if (entryDto == null){
-            throw new IllegalArgumentException("Сессия истекла");
+            throw new SessionExpiredException("Сессия истекла");
         }
         if (entryDto.url() == null || entryDto.url().isBlank()){
-            throw new IllegalArgumentException("Адрес не может быть пустым");
+            throw new DatabaseConnectionException("Неверный адрес, логин или пароль");
         }
         if (entryDto.username() == null || entryDto.username().isBlank()){
-            throw new IllegalArgumentException("Логин не может быть пустым");
+            throw new DatabaseConnectionException("Неверный адрес, логин или пароль");
         }
         if (entryDto.password() == null || entryDto.password().isBlank()){
-            throw new IllegalArgumentException("Пароль не может быть пустым");
+            throw new DatabaseConnectionException("Неверный адрес, логин или пароль");
         }
     }
 }

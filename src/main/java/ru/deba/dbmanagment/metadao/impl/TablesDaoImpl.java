@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import ru.deba.dbmanagment.data.DbManager;
 import ru.deba.dbmanagment.dto.EntryDto;
+import ru.deba.dbmanagment.exceptions.QueryExecutionException;
 import ru.deba.dbmanagment.metadao.TablesDao;
 
 import java.sql.SQLException;
@@ -33,7 +34,7 @@ public class TablesDaoImpl implements TablesDao {
             return tablesList;
 
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new QueryExecutionException("Таблицы не найдены", e);
         }
 
     }
@@ -53,7 +54,7 @@ public class TablesDaoImpl implements TablesDao {
             return schemasList;
 
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new QueryExecutionException("Схемы не найдены", e);
         }
     }
 }

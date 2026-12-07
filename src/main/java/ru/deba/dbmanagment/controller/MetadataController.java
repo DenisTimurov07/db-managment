@@ -25,22 +25,14 @@ public class MetadataController {
     @GetMapping("/tables")
     public ResponseEntity<List<String>> getTables(HttpSession session, @RequestParam(defaultValue = "public") String schema){
         EntryDto entryDto = (EntryDto) session.getAttribute("credentials");
-        try {
-            return ResponseEntity.status(HttpStatus.OK)
-                    .body(tablesServiceImpl.getTables(entryDto, schema));
-        }catch (IllegalArgumentException e){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
-        }
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(tablesServiceImpl.getTables(entryDto, schema));
     }
 
     @GetMapping("/schemas")
     public ResponseEntity<List<String>> getSchemas(HttpSession session){
         EntryDto entryDto = (EntryDto) session.getAttribute("credentials");
-        try {
-            return ResponseEntity.status(HttpStatus.OK)
-                    .body(tablesServiceImpl.getSchemas(entryDto));
-        }catch (IllegalArgumentException e){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
-        }
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(tablesServiceImpl.getSchemas(entryDto));
     }
 }
