@@ -28,14 +28,34 @@ document.addEventListener('DOMContentLoaded', () => {
     loadSchemas();
 });
 
+async function handleApiError(response, container) {
+    if (response.status === 401) {
+        window.location.href = '/index.html';
+        return;
+    }
+
+    let message = `Ошибка сервера: ${response.status}`;
+    try {
+        const errData = await response.json();
+        if (errData && errData.message) {
+            message = errData.message;
+        }
+    } catch (_) {
+        // На случай пустого тела ответа
+    }
+
+    container.textContent = message;
+}
+
 async function loadSchemas() {
     const schemaSelect = document.getElementById('schema-select');
+    const container = document.getElementById('table-container');
 
     try {
         const response = await fetch('/dbmanagment/schemas');
 
         if (!response.ok) {
-            window.location.href = '/index.html';
+            await handleApiError(response, container);
             return;
         }
 
@@ -79,7 +99,7 @@ async function loadTables(schema) {
         const response = await fetch('/dbmanagment/tables?schema=' + encodeURIComponent(schema));
 
         if (!response.ok) {
-            window.location.href = '/index.html';
+            await handleApiError(response, container);
             return;
         }
 
@@ -106,7 +126,7 @@ async function loadTables(schema) {
                     const dataResponse = await fetch(url);
 
                     if (!dataResponse.ok) {
-                        container.textContent = 'Ошибка при загрузке данных таблицы';
+                        await handleApiError(dataResponse, container);
                         return;
                     }
 

@@ -33,7 +33,7 @@ public class ConnectionController {
         throw new DatabaseConnectionException("Ошибка проверки соединения");
     }
 
-    @GetMapping("/disconnect")
+    @PostMapping("/disconnect")
     public ResponseEntity<Void> disconnect(HttpSession session){
         session.invalidate();
         return ResponseEntity.status(HttpStatus.OK).build();

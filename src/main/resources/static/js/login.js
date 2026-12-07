@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         try {
-            const response = await fetch('http://localhost:8080/dbmanagment/connect', {
+            const response = await fetch('/dbmanagment/connect', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -21,14 +21,23 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             if (!response.ok) {
-                throw new Error(`Ошибка сервера: ${response.status}`);
+                let errorMessage = 'Ошибка подключения';
+                try {
+                    const errData = await response.json();
+                    if (errData && errData.message) {
+                        errorMessage = errData.message;
+                    }
+                } catch (_) {
+                    // если сервер вернул не JSON
+                }
+                throw new Error(errorMessage);
             }
 
             window.location.href = '/main.html';
 
         } catch (error) {
             console.error('Ошибка при отправке запроса:', error);
-            alert('Не удалось подключиться к базе данных. Проверьте данные.');
+            alert(error.message);
         }
     });
 });
